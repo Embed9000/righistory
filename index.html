@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rig History</title>
+<meta name="description" content="Rig History ține minte luni întregi temperaturile PC-ului tău, compară fiecare joc cu el însuși și îți spune dacă răcirea slăbește.">
+<meta name="theme-color" content="#10131A">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://embed9000.github.io/righistory/">
+<meta property="og:title" content="Rig History: vezi dacă PC-ul tău se încălzește mai tare ca la început">
+<meta property="og:description" content="Temperaturile pe termen lung, fiecare joc comparat cu el însuși, un afișaj în joc și actualizări automate. Pentru Windows 10 și 11.">
+<meta property="og:image" content="https://embed9000.github.io/righistory/img/main-capsule-1232x706.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<script>
+  // Limba: cea din adresă (#ro sau #en), altfel cea a browserului. Nu se păstrează nimic.
+  function pickLanguage(isFirst) {
+    const asked = location.hash.slice(1);
+    if (asked === 'ro' || asked === 'en') document.documentElement.lang = asked;
+    else if (isFirst === true) document.documentElement.lang = navigator.language.startsWith('ro') ? 'ro' : 'en';
+  }
+  pickLanguage(true);
+  addEventListener('hashchange', pickLanguage);
+</script>
+<style>
+  :root {
+    --page: #10131A; --deep: #0B0D13; --card: #181C26; --line: #2A3040; --ink: #EEF0F4; --muted: #A6ADBD; --accent: #FF7A3D; --dot: #FFD166;
+    color-scheme: dark;
+  }
+  html[lang=ro] .en, html[lang=en] .ro { display: none }
+  * { box-sizing: border-box }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; overflow-x: clip }
+  header, section, footer { max-width: 1160px; margin-inline: auto; padding-inline: 24px }
+  h1, h2, h3, p, ul, ol { margin: 0 }
+  h1 { font-size: clamp(2.2rem, 4.4vw, 3.3rem); line-height: 1.1; letter-spacing: -.02em; font-weight: 600; text-wrap: balance }
+  h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); line-height: 1.2; letter-spacing: -.01em; font-weight: 600; text-wrap: balance; margin-bottom: 22px }
+  h3 { font-size: 1.1rem; font-weight: 600 }
+  p, li { max-width: 64ch }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--deep) }
+  a { color: var(--ink); text-underline-offset: 3px }
+  :focus-visible { outline: 3px solid var(--dot); outline-offset: 3px; border-radius: 6px }
+  .muted { color: var(--muted) }
+
+  header { display: flex; align-items: center; justify-content: space-between; padding-block: 22px }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 1.15rem; font-weight: 600; text-decoration: none }
+  .brand svg { width: 30px; height: 30px }
+  nav { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 10px }
+  nav a { padding: 5px 14px; border-radius: 7px; color: var(--muted); text-decoration: none; font-size: .95rem }
+  html[lang=ro] nav a[href="#ro"], html[lang=en] nav a[href="#en"] { background: var(--line); color: var(--ink) }
+
+  .hero { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; padding-block: 48px 0 }
+  .hero > div > * + * { margin-top: 22px }
+  .hero p { font-size: 1.12rem }
+  .hero .shot { margin-right: max(-140px, calc((1112px - 100vw) / 2 + 16px)) }
+  .line { position: relative; grid-column: 1 / -1; height: 84px }
+  .line svg { display: block; width: 100%; height: 100%; overflow: visible }
+  .line::after { content: ""; position: absolute; right: -5px; top: calc(16.7% - 5px); width: 11px; height: 11px; border-radius: 50%; background: var(--dot) }
+  .button { display: inline-block; padding: 15px 28px; border-radius: 10px; background: var(--accent); color: #14100D; font-size: 1.12rem; font-weight: 600; text-decoration: none; transition: background .15s }
+  .button:hover { background: #FF935F }
+  .hero .details { font-size: .97rem; color: var(--muted) }
+
+  .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: step }
+  .steps li { counter-increment: step; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px }
+  .steps li::before { content: counter(step); display: block; margin-bottom: 8px; color: var(--accent); font-size: 1.7rem; font-weight: 600; line-height: 1 }
+  .steps p { margin-top: 8px; color: var(--muted) }
+  .steps b { color: var(--ink); font-weight: 600 }
+
+  section + section { padding-top: 88px }
+  .wide { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px }
+  .wide h2, .pair h2 { margin-bottom: 0 }
+  .pair h2 { margin-top: 22px }
+  .pair p, .wide p { margin-top: 12px; color: var(--muted) }
+  section + section.next { padding-top: 56px }
+  .texts { align-items: start }
+  .texts h2 { margin-top: 0 }
+  .texts h3 { margin-top: 22px }
+  time { margin-left: 8px; color: var(--muted); font-weight: 400; font-size: 1rem }
+  .texts ul { margin-top: 8px; padding-left: 20px; color: var(--muted) }
+  .texts li + li { margin-top: 6px }
+
+  details { border-bottom: 1px solid var(--line) }
+  details:first-of-type { border-top: 1px solid var(--line) }
+  summary { padding: 16px 0; font-weight: 600; cursor: pointer }
+  summary::marker { color: var(--accent) }
+  details p { max-width: 74ch; padding: 0 0 18px 18px; color: var(--muted) }
+  code { font: .92em/1.5 Consolas, "Cascadia Mono", monospace; color: var(--ink); overflow-wrap: anywhere }
+
+  footer { margin-top: 88px; padding-bottom: 48px; color: var(--muted); font-size: .95rem }
+  footer p:first-child { max-width: none; padding-top: 28px; border-top: 1px solid var(--line) }
+  footer a { color: var(--muted) }
+
+  @media (max-width: 860px) {
+    .hero, .wide, .pair, .steps { grid-template-columns: minmax(0, 1fr) }
+    .hero { gap: 40px; padding-block: 28px 0 }
+    .line { height: 60px }
+    .hero .shot { margin-right: 0 }
+    .wide, .pair { gap: 40px }
+    .wide .shot { order: -1 }
+    section + section { padding-top: 64px }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="./">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 18 9 12 14 15 21 6" stroke="#FF7A3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="6" r="2.1" fill="#FFD166"/></svg>
+    Rig History
+  </a>
+  <nav aria-label="Limba / Language"><a href="#ro">Română</a><a href="#en">English</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <h1 class="ro">Vezi dacă PC-ul tău se încălzește mai tare ca la început</h1>
+    <h1 class="en">See if your PC runs hotter than it used to</h1>
+    <p class="ro">Rig History ține minte luni întregi temperaturile, consumul și încărcarea, compară fiecare joc cu el însuși și îți spune dacă răcirea slăbește.</p>
+    <p class="en">Rig History records temperatures, power and load for months, compares every game with itself and tells you if your cooling is getting worse.</p>
+    <a class="button" href="https://github.com/Embed9000/righistory/releases/latest/download/RigHistory-Setup.exe"><span class="ro">Descarcă pentru Windows</span><span class="en">Download for Windows</span></a>
+    <p class="details ro">Versiunea 1.0.0 de test, 25 decembrie 2026<br>53 MB, pentru Windows 10 și 11 pe 64 de biți</p>
+    <p class="details en">Test version 1.0.0, 25 December 2026<br>53 MB, for 64-bit Windows 10 and 11</p>
+  </div>
+  <div class="shot">
+    <a class="ro" href="img/1-pc-health_romanian.png"><img src="img/1-pc-health_romanian.png" width="1920" height="1080" alt="Pagina principală: placa video, procesorul, memoria și discurile, fiecare cu folosirea, temperatura și un scor din 100. Placa video are 64 și un semn de atenție, fiindcă se încălzește cu 10°C mai mult decât la început."></a>
+    <a class="en" href="img/1-pc-health_english.png"><img src="img/1-pc-health_english.png" width="1920" height="1080" alt="The main page: the GPU, CPU, memory and disks, each with its load, temperature and a score out of 100. The GPU has 64 and a warning, because it runs 10°C hotter than at first."></a>
+  </div>
+  <div class="line" aria-hidden="true"><svg viewBox="0 0 1200 300" preserveAspectRatio="none" fill="none"><polyline points="0,270 10,268.5 63.6,250.5 117.3,277.5 170.9,241.5 224.5,264 278.2,232.5 331.8,273 385.5,246 439.1,259.5 492.7,228 546.4,264 600,241.5 653.6,255 707.3,219 760.9,232.5 814.5,192 868.2,205.5 921.8,156 975.5,165 1029.1,115.5 1082.7,124.5 1136.4,70.5 1200,50" stroke="#FF7A3D" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg></div>
+</section>
+
+<section>
+  <h2 class="ro">Cum o instalezi</h2>
+  <h2 class="en">How to install it</h2>
+  <ol class="steps ro">
+    <li><h3>Descarci fișierul și îl deschizi</h3><p>Dacă browserul întreabă, alege să îl păstrezi.</p></li>
+    <li><h3>Windows te avertizează</h3><p>Apare „Windows v-a protejat PC-ul”. Apasă <b>Mai multe informații</b> (More info), apoi <b>Executare oricum</b> (Run anyway). Așa face cu orice program nou care nu are un certificat plătit.</p></li>
+    <li><h3>Confirmi și instalezi</h3><p>Apeși <b>Da</b> (Yes), apoi <b>Instalează</b> (Install). De aici înainte, aplicația se actualizează singură.</p></li>
+  </ol>
+  <ol class="steps en">
+    <li><h3>Download the file and open it</h3><p>If the browser asks, choose to keep it.</p></li>
+    <li><h3>Windows warns you</h3><p>You see “Windows protected your PC”. Click <b>More info</b>, then <b>Run anyway</b>. It does this with any new program that has no paid certificate.</p></li>
+    <li><h3>Confirm and install</h3><p>Click <b>Yes</b>, then <b>Install</b>. From then on, the app updates itself.</p></li>
+  </ol>
+</section>
+
+<section class="wide">
+  <div class="shot">
+    <a class="ro" href="img/5-one-game-over-time_romanian.png"><img loading="lazy" src="img/5-one-game-over-time_romanian.png" width="1920" height="1080" alt="Un joc urmărit șase luni: temperatura plăcii video stă la 66°C până în toamnă, apoi urcă la 80°C, iar a procesorului rămâne la fel."></a>
+    <a class="en" href="img/5-one-game-over-time_english.png"><img loading="lazy" src="img/5-one-game-over-time_english.png" width="1920" height="1080" alt="One game over six months: the GPU stays at 66°C until autumn, then climbs to 80°C, while the CPU stays the same."></a>
+  </div>
+  <div class="ro">
+    <h2>Fiecare joc, comparat cu el însuși</h2>
+    <p>La aceeași încărcare, același joc ar trebui să încălzească la fel. Dacă linia urcă, răcirea slăbește: praf, pastă termică uscată sau un ventilator obosit.</p>
+    <p>Aplicația ține cont și de temperatura camerei, ca să nu dea vina pe PC când de fapt este vară.</p>
+  </div>
+  <div class="en">
+    <h2>Every game, compared with itself</h2>
+    <p>At the same load, the same game should heat your PC the same. If the line climbs, the cooling is getting worse: dust, dry thermal paste or a tired fan.</p>
+    <p>The app also accounts for the room temperature, so it does not blame the PC when it is simply summer.</p>
+  </div>
+</section>
+
+<section class="pair next">
+  <div>
+    <a class="ro" href="img/9-in-game-overlay_romanian.png"><img loading="lazy" src="img/9-in-game-overlay_romanian.png" width="1920" height="1080" alt="Pagina afișajului din joc: FPS, minim, maxim, 1% low și valorile plăcii video, ale procesorului și ale memoriei, cu butoane pentru ce se vede."></a>
+    <a class="en" href="img/9-in-game-overlay_english.png"><img loading="lazy" src="img/9-in-game-overlay_english.png" width="1920" height="1080" alt="The in-game overlay page: FPS, lowest, highest, 1% low and the GPU, CPU and memory values, with buttons for what is shown."></a>
+    <h2 class="ro">Afișaj în joc, cum vrei tu</h2>
+    <h2 class="en">An in-game overlay, your way</h2>
+    <p class="ro">FPS, temperaturi, folosire și consum, în orice loc de pe ecran, cu avertizări dacă vrei. Este o fereastră separată: nu se introduce nimic în joc.</p>
+    <p class="en">FPS, temperatures, load and power, anywhere on the screen, with warnings if you want them. It is a separate window: nothing is injected into the game.</p>
+  </div>
+  <div>
+    <a class="ro" href="img/3-fps-estimate_romanian.png"><img loading="lazy" src="img/3-fps-estimate_romanian.png" width="1920" height="1080" alt="Estimarea de FPS pentru un joc: aproximativ 80 FPS, probabil între 56 și 105, cu variante pentru rezoluție și grafică."></a>
+    <a class="en" href="img/3-fps-estimate_english.png"><img loading="lazy" src="img/3-fps-estimate_english.png" width="1920" height="1080" alt="The FPS estimate for a game: about 80 FPS, probably between 56 and 105, with options for the resolution and graphics."></a>
+    <h2 class="ro">Cam câte FPS ar avea un joc</h2>
+    <h2 class="en">About how many FPS a game would get</h2>
+    <p class="ro">Aproape 600 de jocuri, calculate pentru PC-ul tău, cu intervalul probabil. Poți încerca altă placă video sau alt procesor înainte să le cumperi.</p>
+    <p class="en">Almost 600 games, calculated for your PC, with the likely range. You can try another GPU or CPU before you buy it.</p>
+  </div>
+</section>
+
+<section class="pair texts">
+  <div>
+    <h2 class="ro">Versiunile noi vin singure</h2>
+    <h2 class="en">New versions come by themselves</h2>
+    <p class="ro">De câteva ori pe zi, aplicația întreabă site-ul acesta dacă există o versiune nouă. O descarcă și o instalează când nu te joci și fereastra este închisă, apoi continuă de unde a rămas.</p>
+    <p class="en">A few times a day, the app asks this website whether there is a new version. It downloads and installs it when you are not playing and the window is closed, then continues where it left off.</p>
+    <p class="ro">Dacă n-o lași să pornească odată cu Windows, îți arată versiunea nouă și o instalezi cu un buton. Căutarea se poate opri din Setări.</p>
+    <p class="en">If you do not let it start with Windows, it shows you the new version and you install it with one button. You can turn the search off in Settings.</p>
+    <p class="ro">Acceptă doar versiuni semnate de autor. Despre tine sau despre PC-ul tău nu trimite nimic.</p>
+    <p class="en">It accepts only versions signed by the author. It sends nothing about you or your PC.</p>
+  </div>
+  <div>
+    <h2 class="ro">Ce este nou</h2>
+    <h2 class="en">What is new</h2>
+    <div class="ro"><h3>1.0.0 <time datetime="2026-12-25">25 decembrie 2026</time></h3><ul><li>Prima versiune de pe site. De acum &#238;nainte, versiunile noi se instalează singure.</li><li>Afișaj &#238;n joc: FPS, temperaturi și avertizări, puse oriunde vrei pe ecran.</li></ul></div>
+    <div class="en"><h3>1.0.0 <time datetime="2026-12-25">25 December 2026</time></h3><ul><li>The first version from the website. From now on, new versions install by themselves.</li><li>In-game overlay: FPS, temperatures and warnings, anywhere you want on the screen.</li></ul></div>
+  </div>
+</section>
+
+<section class="ro">
+  <h2>Întrebări</h2>
+  <details><summary>Am deja versiunea primită ca folder. Ce fac?</summary><p>Instalează de aici, fără să ștergi nimic înainte. Istoricul rămâne, iar după aceea poți șterge folderul vechi și scurtătura lui.</p></details>
+  <details><summary>Unde este istoricul meu?</summary><p>Doar pe PC-ul tău, în <code>%LOCALAPPDATA%\RigHistory</code>. Nu există cont și nu este trimis nicăieri.</p></details>
+  <details><summary>De ce cere drepturi de administrator?</summary><p>Ca să se instaleze în Program Files, unde alte programe nu o pot modifica. Dacă o lași să pornească odată cu Windows, le folosește și ca să citească discurile și FPS-ul din jocuri.</p></details>
+  <details><summary>Temperatura procesorului apare ca lipsă. De ce?</summary><p>Pentru ea este nevoie de PawnIO, un driver gratuit și semnat, făcut de alt autor. Îl instalezi din aplicație, dacă vrei. Dacă joci pe FACEIT, verifică după aceea că jocul pornește.</p></details>
+  <details><summary>Windows sau antivirusul nu mă lasă deloc să o instalez.</summary><p>Nu opri protecția. Pe unele PC-uri, Smart App Control blochează orice program fără certificat plătit, iar acolo Rig History nu se poate instala deocamdată.</p></details>
+  <details><summary>Cum verific fișierul descărcat?</summary><p>În PowerShell, <code>Get-FileHash RigHistory-Setup.exe</code> trebuie să arate, la versiunea 1.0.0: <code>a8d48a11d688fa161cb484f730e27198d452805f903e659b876db4a53d8e315a</code></p></details>
+  <details><summary>Cum o dezinstalez?</summary><p>Din Setările Windows, la Aplicații, Aplicații instalate. Istoricul rămâne, ca o reinstalare să continue de unde ai rămas. Dacă nu îl mai vrei, șterge și folderul <code>%LOCALAPPDATA%\RigHistory</code>.</p></details>
+</section>
+
+<section class="en">
+  <h2>Questions</h2>
+  <details><summary>I already have the version I got as a folder. What do I do?</summary><p>Install from here, without deleting anything first. Your history stays, and afterwards you can delete the old folder and its shortcut.</p></details>
+  <details><summary>Where is my history?</summary><p>Only on your PC, in <code>%LOCALAPPDATA%\RigHistory</code>. There is no account and it is not sent anywhere.</p></details>
+  <details><summary>Why does it ask for administrator rights?</summary><p>To install in Program Files, where other programs cannot change it. If you let it start with Windows, it also uses them to read the disks and the FPS in games.</p></details>
+  <details><summary>The CPU temperature is missing. Why?</summary><p>It needs PawnIO, a free signed driver by another author. You can install it from the app if you want. If you play on FACEIT, check afterwards that the game still starts.</p></details>
+  <details><summary>Windows or my antivirus does not let me install it at all.</summary><p>Do not turn the protection off. On some PCs, Smart App Control blocks every program without a paid certificate, and Rig History cannot be installed there for now.</p></details>
+  <details><summary>How do I check the downloaded file?</summary><p>In PowerShell, <code>Get-FileHash RigHistory-Setup.exe</code> must show, for version 1.0.0: <code>a8d48a11d688fa161cb484f730e27198d452805f903e659b876db4a53d8e315a</code></p></details>
+  <details><summary>How do I uninstall it?</summary><p>From Windows Settings, under Apps, Installed apps. Your history stays, so a reinstall continues where you left off. If you no longer want it, also delete the <code>%LOCALAPPDATA%\RigHistory</code> folder.</p></details>
+</section>
+</main>
+
+<footer>
+  <p><a href="https://github.com/Embed9000/righistory/releases"><span class="ro">Toate versiunile</span><span class="en">All versions</span></a></p>
+  <p class="ro">Pagina nu are cookie-uri și nici statistici. Este găzduită de GitHub, care vede adresa ta de internet, ca orice site.</p>
+  <p class="en">This page has no cookies and no statistics. It is hosted by GitHub, which sees your internet address, like any website.</p>
+</footer>
+
+</body>
+</html>
